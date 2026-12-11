@@ -16,8 +16,10 @@ import {
   Menu,
   X,
   Trophy,
+  LogOut,
+  User as UserIcon,
 } from 'lucide-react';
-import type { NavPage } from '../types';
+import type { AuthUser, NavPage } from '../types';
 
 interface LayoutProps {
   activePage: NavPage;
@@ -28,6 +30,8 @@ interface LayoutProps {
   bookmarkedCount: number;
   totalQuestions: number;
   dailyCompletedToday: boolean;
+  user: AuthUser;
+  onLogout: () => void;
   children: React.ReactNode;
 }
 
@@ -61,6 +65,8 @@ export const Layout: React.FC<LayoutProps> = ({
   bookmarkedCount,
   totalQuestions,
   dailyCompletedToday,
+  user,
+  onLogout,
   children,
 }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -168,7 +174,31 @@ export const Layout: React.FC<LayoutProps> = ({
         {renderSection('insights', 'Study & Analytics')}
       </nav>
 
-      <div className="p-3 border-t border-slate-200 dark:border-slate-800">
+      <div className="p-3 border-t border-slate-200 dark:border-slate-800 space-y-2">
+        <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800">
+          <div className="flex items-center gap-2 min-w-0">
+            <div className="w-7 h-7 rounded-lg bg-indigo-600/15 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-300 flex items-center justify-center shrink-0">
+              <UserIcon className="w-4 h-4" />
+            </div>
+            <div className="min-w-0">
+              <div className="text-xs font-bold text-slate-900 dark:text-white truncate">
+                {user.displayName}
+              </div>
+              <div className="text-[10px] text-slate-500 dark:text-slate-400 truncate">
+                @{user.username}
+              </div>
+            </div>
+          </div>
+          <button
+            onClick={onLogout}
+            className="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors shrink-0"
+            title="Sign out"
+            aria-label="Sign out"
+          >
+            <LogOut className="w-4 h-4" />
+          </button>
+        </div>
+
         <button
           onClick={onToggleTheme}
           className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:bg-slate-200/80 dark:hover:bg-slate-800 transition-colors"

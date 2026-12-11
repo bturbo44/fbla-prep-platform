@@ -130,3 +130,10 @@ export interface EventMeta {
   badgeClass: string;
   topics: string[];
 }
+
+export interface AuthUser {
+  id: number;
+  username: string;
+  displayName: string;
+  createdAt: string;
+}

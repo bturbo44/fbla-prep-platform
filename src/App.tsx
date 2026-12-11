@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo, useCallback } from 'react';
 import type {
   ActiveQuizConfig,
+  AuthUser,
   DailyChallengeRecord,
   EventId,
   NavPage,
@@ -12,11 +13,15 @@ import { ALL_QUESTIONS, QUESTION_MAP } from './data/questions';
 import { EVENT_MAP } from './data/events';
 import {
   createEmptyProgress,
+  DEFAULT_SETTINGS,
   getTodayDateString,
-  loadProgress,
   recordSessionResult,
-  saveProgress,
 } from './utils/storage';
+import {
+  fetchCurrentUser,
+  logoutAccount,
+  syncProgressToServer,
+} from './utils/api';
 import { computeAnalytics } from './utils/analytics';
 import {
   buildAdaptiveQuestions,
@@ -25,6 +30,7 @@ import {
   selectUniqueQuestions,
 } from './utils/quizEngine';
 
+import { AuthView } from './components/AuthView';
 import { Layout } from './components/Layout';
 import { QuizRunner } from './components/QuizRunner';
 import { DashboardView } from './components/DashboardView';
@@ -38,66 +44,143 @@ import { ReferenceCenterView } from './components/ReferenceCenterView';
 import { StatisticsView } from './components/StatisticsView';
 import { SettingsView } from './components/SettingsView';
 
+function normalizeProgress(raw: UserProgress | null): UserProgress {
+  if (!raw || typeof raw !== 'object') return createEmptyProgress();
+  return {
+    ...createEmptyProgress(),
+    ...raw,
+    settings: {
+      ...DEFAULT_SETTINGS,
+      ...(raw.settings || {}),
+    },
+  };
+}
+
 export function App() {
-  const [progress, setProgress] = useState<UserProgress>(() => loadProgress());
+  const [authLoading, setAuthLoading] = useState(true);
+  const [user, setUser] = useState<AuthUser | null>(null);
+  const [progress, setProgress] = useState<UserProgress>(() => createEmptyProgress());
   const [activePage, setActivePage] = useState<NavPage>('dashboard');
   const [activeQuiz, setActiveQuiz] = useState<ActiveQuizConfig | null>(null);
+
+  // Restore active session on page load
+  useEffect(() => {
+    let cancelled = false;
+    fetchCurrentUser()
+      .then((res) => {
+        if (cancelled) return;
+        if (res.user) {
+          setUser(res.user);
+          setProgress(normalizeProgress(res.progress));
+        }
+      })
+      .catch(() => {
+        // Stay signed out if server unreachable
+      })
+      .finally(() => {
+        if (!cancelled) setAuthLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   // Sync dark/light theme class on <html>
   useEffect(() => {
     const root = document.documentElement;
-    if (progress.settings.theme === 'dark') {
+    if (!user || progress.settings.theme === 'dark') {
       root.classList.add('dark');
     } else {
       root.classList.remove('dark');
     }
-  }, [progress.settings.theme]);
+  }, [user, progress.settings.theme]);
+
+  const persistProgress = useCallback((next: UserProgress) => {
+    syncProgressToServer(next).catch((err) => {
+      console.error('Failed to sync progress:', err);
+    });
+  }, []);
 
   const analytics = useMemo(
     () => computeAnalytics(ALL_QUESTIONS, progress),
     [progress]
   );
 
-  const updateSettings = useCallback((patch: Partial<UserSettings>) => {
-    setProgress((prev) => {
-      const next: UserProgress = {
-        ...prev,
-        settings: { ...prev.settings, ...patch },
-      };
-      saveProgress(next);
-      return next;
-    });
-  }, []);
+  const updateSettings = useCallback(
+    (patch: Partial<UserSettings>) => {
+      setProgress((prev) => {
+        const next: UserProgress = {
+          ...prev,
+          settings: { ...prev.settings, ...patch },
+        };
+        persistProgress(next);
+        return next;
+      });
+    },
+    [persistProgress]
+  );
 
-  const toggleBookmark = useCallback((questionId: string) => {
-    setProgress((prev) => {
-      const exists = prev.bookmarkedIds.includes(questionId);
-      const bookmarkedIds = exists
-        ? prev.bookmarkedIds.filter((id) => id !== questionId)
-        : [questionId, ...prev.bookmarkedIds];
-      const next = { ...prev, bookmarkedIds };
-      saveProgress(next);
-      return next;
-    });
-  }, []);
+  const toggleBookmark = useCallback(
+    (questionId: string) => {
+      setProgress((prev) => {
+        const exists = prev.bookmarkedIds.includes(questionId);
+        const bookmarkedIds = exists
+          ? prev.bookmarkedIds.filter((id) => id !== questionId)
+          : [questionId, ...prev.bookmarkedIds];
+        const next = { ...prev, bookmarkedIds };
+        persistProgress(next);
+        return next;
+      });
+    },
+    [persistProgress]
+  );
 
-  const removeMissed = useCallback((questionId: string) => {
-    setProgress((prev) => {
-      const next = {
-        ...prev,
-        missedIds: prev.missedIds.filter((id) => id !== questionId),
-      };
-      saveProgress(next);
-      return next;
-    });
-  }, []);
+  const removeMissed = useCallback(
+    (questionId: string) => {
+      setProgress((prev) => {
+        const next = {
+          ...prev,
+          missedIds: prev.missedIds.filter((id) => id !== questionId),
+        };
+        persistProgress(next);
+        return next;
+      });
+    },
+    [persistProgress]
+  );
 
   const handleCompleteQuiz = useCallback(
     (session: SessionRecord, dailyChallenge?: DailyChallengeRecord) => {
-      setProgress((prev) => recordSessionResult(prev, session, dailyChallenge));
+      setProgress((prev) => {
+        const next = recordSessionResult(prev, session, dailyChallenge);
+        persistProgress(next);
+        return next;
+      });
+    },
+    [persistProgress]
+  );
+
+  const handleAuthenticated = useCallback(
+    (authedUser: AuthUser, serverProgress: UserProgress | null) => {
+      setUser(authedUser);
+      setProgress(normalizeProgress(serverProgress));
+      setActiveQuiz(null);
+      setActivePage('dashboard');
     },
     []
   );
+
+  const handleLogout = useCallback(async () => {
+    try {
+      await logoutAccount();
+    } catch {
+      // Ignore network errors on logout
+    }
+    setUser(null);
+    setActiveQuiz(null);
+    setActivePage('dashboard');
+    setProgress(createEmptyProgress());
+  }, []);
 
   const handleQuickStart = useCallback(
     (
@@ -174,6 +257,18 @@ export function App() {
     [progress.settings.randomizeAnswers]
   );
 
+  if (authLoading) {
+    return (
+      <div className="min-h-screen bg-slate-950 text-slate-300 flex items-center justify-center text-sm font-medium">
+        Loading FBLA Prep Pro...
+      </div>
+    );
+  }
+
+  if (!user) {
+    return <AuthView onAuthenticated={handleAuthenticated} />;
+  }
+
   const today = getTodayDateString();
   const dailyCompletedToday = Boolean(progress.dailyChallenges[today]);
 
@@ -192,6 +287,8 @@ export function App() {
       bookmarkedCount={progress.bookmarkedIds.length}
       totalQuestions={ALL_QUESTIONS.length}
       dailyCompletedToday={dailyCompletedToday}
+      user={user}
+      onLogout={handleLogout}
     >
       {activeQuiz ? (
         <QuizRunner
@@ -256,7 +353,7 @@ export function App() {
           onClearAll={() => {
             setProgress((prev) => {
               const next = { ...prev, missedIds: [] };
-              saveProgress(next);
+              persistProgress(next);
               return next;
             });
           }}
@@ -272,7 +369,7 @@ export function App() {
           onClearAll={() => {
             setProgress((prev) => {
               const next = { ...prev, bookmarkedIds: [] };
-              saveProgress(next);
+              persistProgress(next);
               return next;
             });
           }}
@@ -287,12 +384,13 @@ export function App() {
           progress={progress}
           onUpdateSettings={updateSettings}
           onImportProgress={(imported) => {
-            saveProgress(imported);
-            setProgress(imported);
+            const normalized = normalizeProgress(imported);
+            persistProgress(normalized);
+            setProgress(normalized);
           }}
           onResetProgress={() => {
             const fresh = createEmptyProgress();
-            saveProgress(fresh);
+            persistProgress(fresh);
             setProgress(fresh);
           }}
         />
