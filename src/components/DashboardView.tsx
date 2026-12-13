@@ -52,7 +52,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             Competition Command Center
           </h1>
           <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-            Personal FBLA Training Platform • {analytics.totalAvailable.toLocaleString()} original questions across 3 events
+            Personal FBLA Training Platform • {analytics.totalAvailable.toLocaleString()} original questions across {EVENTS.length} events
           </p>
         </div>
         <div className="flex items-center gap-2.5">
@@ -164,7 +164,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             100-Q Competition Simulation
           </div>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-            50-minute timed FBLA exam across all 3 events with flagging, review screen, and post-submit grading.
+            50-minute timed FBLA exam across all {EVENTS.length} events with flagging, review screen, and post-submit grading.
           </p>
         </button>
 
@@ -180,16 +180,16 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             Custom Multi-Event Mix
           </div>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-            Combine IT, Investments & Business with equal split, random mix, or custom event percentages.
+            Combine IT, Investments, Business & Cybersecurity with equal split, random mix, or custom event percentages.
           </p>
         </button>
       </div>
 
-      {/* 3 Event Mastery Cards */}
+      {/* 4 Event Mastery Cards */}
       <div>
         <div className="flex items-center justify-between mb-3">
           <h2 className="text-base font-bold text-slate-900 dark:text-white">
-            Your Three FBLA Events
+            Your {EVENTS.length} FBLA Events
           </h2>
           <button
             onClick={() => onNavigate('practice')}
@@ -198,7 +198,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             Configure topic practice →
           </button>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
           {EVENTS.map((ev) => {
             const stat = analytics.eventStats.find((s) => s.event === ev.id)!;
             const coveragePct = Math.round((stat.attemptedUnique / Math.max(1, stat.totalAvailable)) * 100);

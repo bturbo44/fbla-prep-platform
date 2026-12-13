@@ -1,6 +1,6 @@
 export interface ReferenceItem {
   id: string;
-  category: 'investments' | 'information-technology' | 'business-concepts';
+  category: 'investments' | 'information-technology' | 'business-concepts' | 'cybersecurity';
   subcategory: string;
   title: string;
   formula?: string;
@@ -293,6 +293,68 @@ export const REFERENCE_ITEMS: ReferenceItem[] = [
       'Bankruptcy: Chapter 7 (Liquidation) vs. Chapter 11 (Corporate Reorganization).',
       'Comparative Advantage (lower opportunity cost) drives mutually beneficial global trade.',
       'Strong home currency helps importers/travelers and hurts exporters; Incoterms (EXW → DDP) assign shipping risk.',
+    ],
+  },
+
+  // ── CYBERSECURITY ─────────────────────────────────────────
+  {
+    id: 'ref-cyb-01',
+    category: 'cybersecurity',
+    subcategory: 'Risk & Quantitative Analysis',
+    title: 'Quantitative Risk Formulas (ALE, SLE, ARO & EF)',
+    formula: 'SLE = AV × EF   |   ALE = SLE × ARO   |   Risk Mitigation Value = ALE_before − ALE_after − ACS',
+    summary: 'FBLA Cybersecurity exams test quantitative risk assessment using Asset Value (AV), Exposure Factor (EF), Single Loss Expectancy (SLE), Annualized Rate of Occurrence (ARO), and Annualized Loss Expectancy (ALE).',
+    example: 'Server AV = $120,000, EF = 25% → SLE = $30,000. If ARO = 0.5 (once every 2 years) → ALE = $15,000/yr. A control costing $4,000/yr that lowers ARO to 0.1 saves $12,000 − $4,000 = $8,000/yr.',
+    keyPoints: [
+      '4 Risk Responses: Mitigate (reduce), Transfer (cyber insurance), Accept (document residual risk), Avoid (stop activity).',
+      'Residual Risk = Inherent Risk − Control Effectiveness; controls should never cost more than the ALE they prevent.',
+      'RTO (Recovery Time Objective) = max tolerable downtime; RPO (Recovery Point Objective) = max tolerable data loss.',
+      'MTBF (Mean Time Between Failures) measures reliability; MTTR (Mean Time To Repair) measures recovery speed.',
+    ],
+  },
+  {
+    id: 'ref-cyb-02',
+    category: 'cybersecurity',
+    subcategory: 'Cryptography & PKI',
+    title: 'Symmetric, Asymmetric, Hashing, TLS 1.3 & PKI',
+    formula: 'Symmetric: AES-256-GCM / ChaCha20   |   Asymmetric: RSA / ECDSA / ECDHE   |   Password KDF: Argon2id / bcrypt',
+    summary: 'Cryptography enforces confidentiality (encryption), integrity (hashes/HMAC/AEAD), authentication, and non-repudiation (digital signatures).',
+    example: 'Digital Signature = Hash(message) encrypted with SENDER\'s private key; anyone verifies with SENDER\'s public key.',
+    keyPoints: [
+      'TLS 1.3 requires Ephemeral Diffie-Hellman (ECDHE) for Perfect Forward Secrecy (PFS) and drops weak ciphers (RC4, 3DES, SHA-1, static RSA).',
+      'PKI Revocation: CRL (downloaded list) vs. OCSP (real-time check) vs. OCSP Stapling (server attaches signed proof for privacy/speed).',
+      'AEAD modes (AES-GCM, ChaCha20-Poly1305) provide BOTH confidentiality and integrity; never use AES-ECB (leaks patterns).',
+      'Salting prevents rainbow tables; key stretching (Argon2id, scrypt, PBKDF2) slows offline GPU brute-force attacks.',
+    ],
+  },
+  {
+    id: 'ref-cyb-03',
+    category: 'cybersecurity',
+    subcategory: 'Network Defense & Zero Trust',
+    title: 'Defense-in-Depth, Firewalls, IDS/IPS, 802.1X & Zero Trust',
+    formula: 'Zero Trust = Never Trust, Always Verify + Least Privilege + Microsegmentation + Continuous Validation',
+    summary: 'Modern network security layers perimeter controls with east-west microsegmentation, encrypted tunnels, and identity-aware access.',
+    example: 'An inline NIPS actively drops malicious packets matching signatures/anomalies, whereas a passive NIDS on a SPAN/TAP port only alerts.',
+    keyPoints: [
+      '802.1X NAC uses Supplicant (endpoint) → Authenticator (switch/AP) → Authentication Server (RADIUS/TACACS+).',
+      'WPA3 uses SAE (Simultaneous Authentication of Equals / Dragonfly) to stop offline KRACK & dictionary attacks.',
+      'DNSSEC signs DNS records to prevent cache poisoning; DoH (port 443) and DoT (port 853) encrypt DNS queries.',
+      'IPsec ESP encrypts + authenticates payloads (Tunnel mode for site-to-site VPNs; Transport mode for host-to-host).',
+    ],
+  },
+  {
+    id: 'ref-cyb-04',
+    category: 'cybersecurity',
+    subcategory: 'AppSec, Incident Response & Forensics',
+    title: 'OWASP Top 10, NIST SP 800-61 IR & Order of Volatility',
+    formula: 'IR Lifecycle: Preparation → Detection & Analysis → Containment, Eradication & Recovery → Post-Incident Activity',
+    summary: 'Secure coding eliminates web/memory vulnerabilities, while structured incident response and forensic order of volatility preserve court-admissible evidence.',
+    example: 'Prevent SQLi with parameterized queries (prepared statements); prevent XSS with context-aware output encoding + strict CSP; prevent CSRF with SameSite cookies + anti-CSRF tokens.',
+    keyPoints: [
+      'Order of Volatility (RFC 3227, most → least): CPU registers/cache → RAM → Network state/running processes → Disk → Remote logs → Backups.',
+      'Chain of Custody logs who collected, handled, transferred, and analyzed evidence with cryptographic hashes (SHA-256) proving zero tampering.',
+      'Memory Defenses: ASLR randomizes memory addresses; DEP/NX marks stack/heap non-executable; Stack Canaries detect buffer overflows.',
+      'MITRE ATT&CK maps adversary Tactics (why) and Techniques (how) from Initial Access through Exfiltration and Impact.',
     ],
   },
 ];

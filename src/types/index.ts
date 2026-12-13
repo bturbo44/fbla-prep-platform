@@ -1,7 +1,8 @@
 export type EventId =
   | 'information-technology'
   | 'investments-securities'
-  | 'business-concepts';
+  | 'business-concepts'
+  | 'cybersecurity';
 
 export type Difficulty = 'Easy' | 'Medium' | 'Hard' | 'Very Hard';
 

@@ -93,6 +93,7 @@ export function buildCombinedQuestions(
     'information-technology',
     'investments-securities',
     'business-concepts',
+    'cybersecurity',
   ];
 
   if (distribution === 'random') {
@@ -104,6 +105,7 @@ export function buildCombinedQuestions(
     'information-technology': shuffleArray(filterPool('information-technology')),
     'investments-securities': shuffleArray(filterPool('investments-securities')),
     'business-concepts': shuffleArray(filterPool('business-concepts')),
+    cybersecurity: shuffleArray(filterPool('cybersecurity')),
   };
 
   let targets: Record<EventId, number>;
@@ -113,6 +115,7 @@ export function buildCombinedQuestions(
       'information-technology': 0,
       'investments-securities': 0,
       'business-concepts': 0,
+      cybersecurity: 0,
     };
     if (activeEvents.length > 0) {
       const base = Math.floor(totalCount / activeEvents.length);
@@ -128,9 +131,15 @@ export function buildCombinedQuestions(
       'information-technology': Math.round((Math.max(0, percentages['information-technology'] || 0) / sumPct) * totalCount),
       'investments-securities': Math.round((Math.max(0, percentages['investments-securities'] || 0) / sumPct) * totalCount),
       'business-concepts': Math.round((Math.max(0, percentages['business-concepts'] || 0) / sumPct) * totalCount),
+      cybersecurity: Math.round((Math.max(0, percentages.cybersecurity || 0) / sumPct) * totalCount),
     };
     // Adjust rounding difference
-    let diff = totalCount - (targets['information-technology'] + targets['investments-securities'] + targets['business-concepts']);
+    let diff =
+      totalCount -
+      (targets['information-technology'] +
+        targets['investments-securities'] +
+        targets['business-concepts'] +
+        targets.cybersecurity);
     for (const e of events) {
       if (diff === 0) break;
       if (diff > 0 && pools[e].length > targets[e]) {
@@ -182,8 +191,9 @@ export function buildDailyChallengeQuestions(
     'information-technology',
     'investments-securities',
     'business-concepts',
+    'cybersecurity',
   ];
-  const counts = [7, 7, 6]; // 20 total across all three events
+  const counts = [5, 5, 5, 5]; // 20 total across all four events
   const selected: Question[] = [];
 
   events.forEach((eventId, idx) => {

@@ -188,7 +188,7 @@ export const StatisticsView: React.FC<StatisticsViewProps> = ({ analytics, progr
       {/* Full Topic Performance Table */}
       <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 overflow-x-auto">
         <h2 className="text-sm font-bold text-slate-900 dark:text-white mb-4">
-          All 23 FBLA Topics — Detailed Breakdown
+          All {analytics.topicStats.length} FBLA Topics — Detailed Breakdown
         </h2>
         <table className="w-full text-left text-xs sm:text-sm">
           <thead>

@@ -73,7 +73,7 @@ export const AuthView: React.FC<AuthViewProps> = ({ onAuthenticated }) => {
               </div>
               <div>
                 <div className="font-extrabold text-lg leading-tight">FBLA Prep Pro</div>
-                <div className="text-xs text-indigo-200">1,260 Original Competition Questions</div>
+                <div className="text-xs text-indigo-200">1,680 Original Competition Questions</div>
               </div>
             </div>
 
@@ -88,7 +88,7 @@ export const AuthView: React.FC<AuthViewProps> = ({ onAuthenticated }) => {
           <div className="mt-8 space-y-3 text-xs text-indigo-100">
             <div className="flex items-center gap-2.5">
               <BookOpen className="w-4 h-4 text-indigo-200 shrink-0" />
-              <span>IT (420) • Investments &amp; Securities (420) • Business Concepts (420)</span>
+              <span>IT (420) • Investments (420) • Business (420) • Cybersecurity (420)</span>
             </div>
             <div className="flex items-center gap-2.5">
               <BarChart3 className="w-4 h-4 text-indigo-200 shrink-0" />

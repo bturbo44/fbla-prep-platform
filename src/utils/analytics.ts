@@ -80,6 +80,7 @@ export function computeAnalytics(allQuestions: Question[], progress: UserProgres
     'information-technology',
     'investments-securities',
     'business-concepts',
+    'cybersecurity',
   ];
   const difficulties: Difficulty[] = ['Easy', 'Medium', 'Hard', 'Very Hard'];
 
@@ -106,6 +107,14 @@ export function computeAnalytics(allQuestions: Question[], progress: UserProgres
     },
     'business-concepts': {
       event: 'business-concepts',
+      totalAvailable: 0,
+      attemptedUnique: 0,
+      totalAttempts: 0,
+      totalCorrect: 0,
+      accuracy: null,
+    },
+    cybersecurity: {
+      event: 'cybersecurity',
       totalAvailable: 0,
       attemptedUnique: 0,
       totalAttempts: 0,

@@ -19,9 +19,10 @@ export const CombinedPracticeView: React.FC<CombinedPracticeViewProps> = ({
 }) => {
   const [distribution, setDistribution] = useState<'equal' | 'random' | 'custom'>('equal');
   const [percentages, setPercentages] = useState<Record<EventId, number>>({
-    'information-technology': 34,
-    'investments-securities': 33,
-    'business-concepts': 33,
+    'information-technology': 25,
+    'investments-securities': 25,
+    'business-concepts': 25,
+    cybersecurity: 25,
   });
   const [difficulties, setDifficulties] = useState<Difficulty[]>(['Easy', 'Medium', 'Hard', 'Very Hard']);
   const [totalCount, setTotalCount] = useState<number>(30);
@@ -41,7 +42,8 @@ export const CombinedPracticeView: React.FC<CombinedPracticeViewProps> = ({
   const pctSum =
     percentages['information-technology'] +
     percentages['investments-securities'] +
-    percentages['business-concepts'];
+    percentages['business-concepts'] +
+    percentages.cybersecurity;
 
   const handleStart = () => {
     const questions = buildCombinedQuestions(allQuestions, {
@@ -55,7 +57,7 @@ export const CombinedPracticeView: React.FC<CombinedPracticeViewProps> = ({
 
     onStartQuiz({
       mode: 'combined',
-      title: `Combined 3-Event Practice (${distribution === 'equal' ? 'Equal Split' : distribution === 'random' ? 'Random Mix' : 'Custom Mix'})`,
+      title: `Combined 4-Event Practice (${distribution === 'equal' ? 'Equal Split' : distribution === 'random' ? 'Random Mix' : 'Custom Mix'})`,
       questions,
       isExam: false,
       timeLimitSeconds: timed ? timeMinutes * 60 : undefined,
@@ -69,7 +71,7 @@ export const CombinedPracticeView: React.FC<CombinedPracticeViewProps> = ({
           Combined Multi-Event Practice
         </h1>
         <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-          Train mental agility across Information Technology, Investments & Securities, and Business Concepts in a single unified session.
+          Train mental agility across Information Technology, Investments & Securities, Business Concepts, and Cybersecurity in a single unified session.
         </p>
       </div>
 
@@ -82,8 +84,8 @@ export const CombinedPracticeView: React.FC<CombinedPracticeViewProps> = ({
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             {(
               [
-                ['equal', 'Equal 3-Way Split', 'Balanced ~33% from each of the 3 events'],
-                ['random', 'Pure Random Mix', 'Draws uniformly across all 1,260 questions'],
+                ['equal', 'Equal 4-Way Split', 'Balanced 25% from each of the 4 events'],
+                ['random', 'Pure Random Mix', 'Draws uniformly across all 1,680 questions'],
                 ['custom', 'Custom Percentages', 'Choose your own weight for each event'],
               ] as const
             ).map(([key, label, desc]) => (

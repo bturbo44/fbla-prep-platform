@@ -102,7 +102,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
             </div>
             <div className="font-bold text-base mt-1">Hard & Very Hard Only (25 Qs)</div>
             <div className="text-xs text-rose-100 mt-0.5">
-              756 national-caliber questions across all three events
+              1,008 national-caliber questions across all four events
             </div>
           </div>
           <Play className="w-5 h-5 shrink-0" />

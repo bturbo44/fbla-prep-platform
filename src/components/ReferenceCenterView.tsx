@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { Search, Library, Calculator, Cpu, Briefcase, CheckCircle2 } from 'lucide-react';
+import { Search, Library, Calculator, Cpu, Briefcase, Shield, CheckCircle2 } from 'lucide-react';
 import { REFERENCE_ITEMS, type ReferenceItem } from '../data/referenceData';
 
 export const ReferenceCenterView: React.FC = () => {
@@ -51,6 +51,7 @@ export const ReferenceCenterView: React.FC = () => {
               ['investments', 'Investments & Formulas', Calculator],
               ['information-technology', 'Information Tech', Cpu],
               ['business-concepts', 'Business Concepts', Briefcase],
+              ['cybersecurity', 'Cybersecurity', Shield],
             ] as const
           ).map(([key, label, Icon]) => (
             <button
@@ -96,6 +97,8 @@ export const ReferenceCenterView: React.FC = () => {
                       ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
                       : item.category === 'information-technology'
                       ? 'bg-blue-100 text-blue-800 dark:bg-blue-950/60 dark:text-blue-300'
+                      : item.category === 'cybersecurity'
+                      ? 'bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300'
                       : 'bg-purple-100 text-purple-800 dark:bg-purple-950/60 dark:text-purple-300'
                   }`}
                 >
@@ -103,6 +106,8 @@ export const ReferenceCenterView: React.FC = () => {
                     ? 'Investments & Securities'
                     : item.category === 'information-technology'
                     ? 'Information Technology'
+                    : item.category === 'cybersecurity'
+                    ? 'Cybersecurity'
                     : 'Business Concepts'}
                 </span>
               </div>

@@ -38,9 +38,10 @@ export const ExamSimView: React.FC<ExamSimViewProps> = ({
             totalCount: questionCount,
             distribution: 'equal',
             percentages: {
-              'information-technology': 34,
-              'investments-securities': 33,
-              'business-concepts': 33,
+              'information-technology': 25,
+              'investments-securities': 25,
+              'business-concepts': 25,
+              cybersecurity: 25,
             },
             randomizeAnswers: settings.randomizeAnswers,
           })
@@ -52,7 +53,7 @@ export const ExamSimView: React.FC<ExamSimViewProps> = ({
 
     if (questions.length === 0) return;
 
-    const scopeName = scope === 'combined' ? 'All 3 Events Combined' : EVENT_MAP[scope].shortName;
+    const scopeName = scope === 'combined' ? 'All 4 Events Combined' : EVENT_MAP[scope].shortName;
     onStartQuiz({
       mode: 'exam-simulation',
       title: `FBLA Competition Simulation — ${scopeName} (${questions.length} Qs)`,
@@ -110,7 +111,7 @@ export const ExamSimView: React.FC<ExamSimViewProps> = ({
           <label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">
             1. Exam Event Scope
           </label>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
             <button
               onClick={() => setScope('combined')}
               className={`p-3.5 rounded-xl border-2 text-left transition-all ${
@@ -119,8 +120,8 @@ export const ExamSimView: React.FC<ExamSimViewProps> = ({
                   : 'border-slate-200 dark:border-slate-800'
               }`}
             >
-              <div className="font-bold text-sm text-slate-900 dark:text-white">All 3 Events</div>
-              <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Equal 3-way mix</div>
+              <div className="font-bold text-sm text-slate-900 dark:text-white">All 4 Events</div>
+              <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Equal 4-way mix</div>
             </button>
             {EVENTS.map((ev) => (
               <button

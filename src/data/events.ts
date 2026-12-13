@@ -60,10 +60,30 @@ export const EVENTS: EventMeta[] = [
       'International Business',
     ],
   },
+  {
+    id: 'cybersecurity',
+    name: 'Cybersecurity',
+    shortName: 'Cybersecurity',
+    description:
+      'Network defense, cryptography & PKI, threats & malware, web/app security, IAM & cloud security, incident response & forensics, and GRC.',
+    accentColor: '#f43f5e',
+    badgeClass:
+      'bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20',
+    topics: [
+      'Network Security & Defense',
+      'Cryptography & PKI',
+      'Threats, Attacks & Malware',
+      'Application & Web Security',
+      'Identity, Access & Cloud Security',
+      'Incident Response & Digital Forensics',
+      'Governance, Risk & Compliance',
+    ],
+  },
 ];
 
 export const EVENT_MAP: Record<EventId, EventMeta> = {
   'information-technology': EVENTS[0],
   'investments-securities': EVENTS[1],
   'business-concepts': EVENTS[2],
+  cybersecurity: EVENTS[3],
 };

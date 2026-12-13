@@ -214,14 +214,15 @@ export function App() {
       } else if (kind === 'exam-100') {
         setActiveQuiz({
           mode: 'exam-simulation',
-          title: 'FBLA Competition Simulation — All 3 Events (100 Qs)',
+          title: 'FBLA Competition Simulation — All 4 Events (100 Qs)',
           questions: buildCombinedQuestions(ALL_QUESTIONS, {
             totalCount: 100,
             distribution: 'equal',
             percentages: {
-              'information-technology': 34,
-              'investments-securities': 33,
-              'business-concepts': 33,
+              'information-technology': 25,
+              'investments-securities': 25,
+              'business-concepts': 25,
+              cybersecurity: 25,
             },
             randomizeAnswers: rand,
           }),

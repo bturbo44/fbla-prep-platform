@@ -48,7 +48,7 @@ export const DailyChallengeView: React.FC<DailyChallengeViewProps> = ({
           Daily 20-Question Challenge
         </h1>
         <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-          A deterministic set of 20 Hard & Very Hard questions refreshed every day across Information Technology (7), Investments & Securities (7), and Business Concepts (6).
+          A deterministic set of 20 Hard & Very Hard questions refreshed every day across Information Technology (5), Investments & Securities (5), Business Concepts (5), and Cybersecurity (5).
         </p>
       </div>
 
